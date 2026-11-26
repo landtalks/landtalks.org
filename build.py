@@ -125,6 +125,8 @@ def talks(known):
             fail(f"{name}: it has an action but no action_url for it to link to")
         if "action_image" in fields and not (ROOT / "images/actions" / str(fields["action_image"])).is_file():
             fail(f"{name}: action_image {fields['action_image']} isn't in images/actions/")
+        if fields.get("slides_withdrawn") and (ROOT / "slides" / folder / f"{path.stem}.pdf").is_file():
+            fail(f"{name}: its slides are withdrawn, so delete slides/{folder}/{path.stem}.pdf")
         fields["emoji_src"] = emoji_image(str(fields["emoji"]), name)
         found.append({**fields, "slug": path.stem, "url": f"/talks/{folder}/{path.stem}/", "content": markdown(body)})
     # Within an evening, by `order` (the running order) where talks have one,
@@ -317,7 +319,7 @@ def build():
         write(url, with_layout(fields["layout"], render(template, context), context))
 
     paths = {entry["path"] for entry in site["static_files"]}
-    waiting = [talk["slug"] for talk in all_talks if f"/slides/{talk['evening']}/{talk['slug']}.pdf" not in paths]
+    waiting = [talk["slug"] for talk in all_talks if not talk.get("slides_withdrawn") and f"/slides/{talk['evening']}/{talk['slug']}.pdf" not in paths]
     print(f"Built {len(all_talks)} talks into _site/")
     if waiting:
         print("No PDF yet for: " + ", ".join(waiting))

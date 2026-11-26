@@ -89,6 +89,19 @@ layout: default
   </div>
   <script type="module" src="/assets/flip.js?v={{ site.version.flip }}"></script>
   {% endif %}
+  {% if page.slides_withdrawn %}
+  <!-- The speaker asked for their slides to be taken down: an empty frame in
+       place of the viewer, set by `slides_withdrawn: true` in the talk's file.
+       See README.md. -->
+  <div class="soon">
+    <div class="wrap">
+      <p class="eyebrow slides-label">Slides</p>
+      <div class="soon__frame">
+        <p class="soon__line">Slides not available</p>
+      </div>
+    </div>
+  </div>
+  {% endif %}
   {% if page.action %}
   <!-- Take action: one thing to do after the talk, set by the action fields
        in the talk's own file in _talks/. After the slides, with a button at the

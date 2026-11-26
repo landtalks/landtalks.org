@@ -71,8 +71,16 @@ talk once it's live. Talks within an evening are listed in running order,
 from an `order` field (`order: 1` for the first talk, and so on), or
 alphabetically by filename for evenings without one.
 
-Optional fields: `order`, `bio`, `photo` (a file in `images/speakers/`), and
-the Take action fields below.
+Optional fields: `order`, `bio`, `photo` (a file in `images/speakers/`),
+`slides_withdrawn` (below), and the Take action fields below.
+
+## Taking slides down
+
+If a speaker asks for their slides to come down, delete
+`slides/<evening>/<name>.pdf` and add `slides_withdrawn: true` to the talk's
+file. The page keeps its text and shows "Slides not available" where the
+slides were. The build stops if the PDF comes back while that's set. The PDF
+is still in git history, and on slides.landtalks.org, until removed there.
 
 ## Take action
 
